@@ -1,17 +1,13 @@
-const { describe, beforeEach, afterEach, it } = require("node:test");
+const { describe, beforeEach, it } = require("node:test");
 const assert = require("node:assert/strict");
 describe("Conservative crystal indentation", () => {
   let editor;
 
-  beforeEach(async () => {
-    await lumine.packages.activatePackage("language-crystal");
-    editor = await lumine.workspace.open();
-    editor.setGrammar(lumine.grammars.grammarForScopeName("source.crystal"));
+  beforeEach(async (t) => {
+    editor = await globalThis.grammarFixtures.open(t, "language-crystal", "source.crystal");
     editor.update({ tabLength: 4, softTabs: true });
     await editor.whenGrammarSettled();
   });
-
-  afterEach(() => editor?.destroy());
 
   for (const [name, source, row, columns] of [
     ["an outer array beside an inline branch", "values = [if ready; 1; else; 2; end,\n]", 0, 4],
