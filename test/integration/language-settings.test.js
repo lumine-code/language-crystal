@@ -1,7 +1,8 @@
+const { describe, beforeEach, afterEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("language-crystal editing defaults", () => {
   let editor;
   beforeEach(async () => {
-    jasmine.useRealClock();
     await lumine.packages.activatePackage("language-source");
     await lumine.packages.activatePackage("language-crystal");
 
@@ -16,7 +17,7 @@ describe("language-crystal editing defaults", () => {
     const index = editor.getText().indexOf("empty?");
     editor.setCursorBufferPosition(editor.getBuffer().positionForCharacterIndex(index + 2));
     editor.selectWordsContainingCursors();
-    expect(editor.getSelectedText()).toBe("empty?");
+    assert.equal(editor.getSelectedText(), "empty?");
   });
   it("keeps explicit user word-boundary overrides", () => {
     const options = { scopeSelector: ".source.crystal" };
@@ -25,7 +26,7 @@ describe("language-crystal editing defaults", () => {
       const index = editor.getText().indexOf("empty?");
       editor.setCursorBufferPosition(editor.getBuffer().positionForCharacterIndex(index + 2));
       editor.selectWordsContainingCursors();
-      expect(editor.getSelectedText()).not.toBe("empty?");
+      assert.notEqual(editor.getSelectedText(), "empty?");
     } finally {
       lumine.config.unset("editor.nonWordCharacters", options);
     }
